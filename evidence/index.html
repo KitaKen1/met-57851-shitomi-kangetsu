@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>絵本倭詩経　蔀関月の挿絵をたどる</title>
+<style>
+:root{--paper:#f8f5ed;--ink:#1d332e;--red:#8c3e24;--muted:#566259;--rule:#d2cec0;--serif:"YuMincho","Yu Mincho","Hiragino Mincho ProN","Noto Serif CJK JP",serif}
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font:15px/1.75 -apple-system,BlinkMacSystemFont,"Hiragino Sans",sans-serif;margin:0;border-top:5px solid var(--ink)}
+main{width:min(1220px,92%);margin:0 auto;padding:24px 0 36px}
+a{color:var(--red);text-decoration-thickness:1px;text-underline-offset:.25em}
+a:hover{text-decoration-thickness:2px}
+a:focus-visible,button:focus-visible,select:focus-visible{outline:3px solid #bd724e;outline-offset:3px}
+header,.head,.control,.titlebar,.line,.notes,.pair .cap{display:flex;align-items:center;justify-content:space-between;gap:16px}
+header{border-bottom:1px solid var(--ink);padding-bottom:15px}
+.stamp{width:47px;height:56px;display:grid;place-content:center;line-height:1.1;background:var(--red);color:var(--paper);font-family:var(--serif);font-size:18px;text-align:center;letter-spacing:.1em;border:3px double var(--paper)}
+.kicker,.folio{font:600 11px/1.45 Georgia,serif;letter-spacing:.16em;color:var(--red)}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-family:var(--serif);font-weight:600;line-height:1.42}
+h1{font-size:clamp(26px,3vw,38px);letter-spacing:.09em}
+h2{font-size:clamp(22px,2.4vw,29px);letter-spacing:.03em}
+header p{font-family:var(--serif);font-size:16px;text-align:right}
+header a{display:block;font:13px/1.6 sans-serif}
+nav{display:flex;gap:clamp(20px,4vw,64px);border-bottom:1px solid var(--rule);margin-bottom:20px}
+nav a{display:flex;align-items:baseline;gap:8px;padding:13px 0 10px;text-decoration:none;color:var(--muted);border-bottom:3px solid transparent;font-weight:600}
+nav a[aria-current]{color:var(--red);border-color:currentColor}
+nav small{font:italic 15px Georgia}
+button,select{background:transparent;border:1px solid #b1b4a8;border-radius:3px;color:var(--ink);font:inherit;cursor:pointer;min-height:38px;padding:4px 12px}
+button:disabled{opacity:.35;cursor:default}
+button:hover:enabled,select:hover,.line a:hover{background:#ebe6d9}
+select{max-width:245px;font-size:14px;background:var(--paper)}
+.control{gap:6px}.control button{font-size:19px;line-height:1.2}
+.folio{display:block;margin:0 0 4px}
+.titlebar{margin-bottom:16px;min-height:56px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+figure{margin:0;min-width:0}
+.pair figure>a,.slips article>a,.large{display:block;text-decoration:none;color:inherit}
+.pair .cap{padding:0 0 6px;font-size:14px;gap:5px}
+.cap span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums}
+.pic{display:block;position:relative;overflow:hidden;background:#e1ded3;isolation:isolate;box-shadow:0 0 0 1px #0001}
+.pic img{display:block;width:100%;height:100%;object-fit:contain;position:relative}
+.pic.spread{aspect-ratio:1.34}
+.pic.k img{object-fit:fill;position:absolute;top:50%;left:50%;width:137%;height:auto;transform:translate(-50%,-50%)}
+.pic:not(.ready):has(img)::before{content:"画像を読み込み中";position:absolute;inset:0;display:grid;place-content:center;color:var(--muted);font-size:13px;z-index:-1}
+.pic.bad{display:grid;align-items:center;justify-items:center;color:var(--red);font-size:13px;padding:8px}
+.notes{align-items:flex-start;margin:17px 0 18px;border-left:3px solid var(--red);padding:2px 0 2px 15px}
+.notes p{max-width:53em}
+.notes a{white-space:nowrap;font-size:13px}
+.line{justify-content:flex-start;gap:5px;flex-wrap:wrap;margin:6px 0}
+.line b{font-size:13px;margin-right:9px}
+.line a{font-size:14px;color:inherit;text-decoration:none;text-align:center;padding:3px 6px;min-width:36px;font-variant-numeric:tabular-nums;border-radius:2px;border:1px solid var(--rule)}
+.line a[aria-current]{color:white;background:var(--ink);border-color:var(--ink)}
+footer{border-top:1px solid var(--rule);padding-top:14px;margin-top:22px;color:var(--muted);font-size:12px;line-height:1.9}
+.explain{font-size:15px;max-width:57em;margin:8px 0 18px}
+.slips{display:grid;grid-template-columns:1fr 1fr .64fr;gap:14px}
+.slips article{border:1px solid var(--rule);display:grid;align-content:start;padding:15px;text-align:center}
+.slips article>div{display:flex;justify-content:center;gap:18px}
+.slips h3{font-size:18px;margin-bottom:12px}
+.slips article a{font-size:13px}
+.slips .pic{width:clamp(77px,8vw,113px);aspect-ratio:1/3.5;margin:auto auto 9px}
+.slips img{position:absolute;height:134%;width:auto;top:50%;left:50%;transform:translate(var(--x),var(--y))}
+.slips .jp img{height:159%}
+.slips p{font-size:13px;margin-top:10px}
+.col{display:grid;grid-template-columns:1.1fr 1fr;gap:28px;margin-top:18px}
+.col .pic{aspect-ratio:1.09}
+.col img{width:205%;height:auto;position:absolute;top:50%;left:50%;transform:translate(-66%,-54%)}
+.col .large{font-size:12px;color:var(--red)}
+.col h3{font-size:20px;margin-bottom:10px}.col p{margin-bottom:17px}
+#reading{font-size:13px;color:var(--muted);margin-top:6px}
+[hidden]{display:none!important}
+@media(max-width:860px){
+ .slips{grid-template-columns:1fr 1fr}.slips article:last-child{grid-column:1/-1}
+ .titlebar{align-items:flex-start}.pair .cap{flex-wrap:wrap}.pair .cap span{font-size:11px}.slips .pic{width:89px}
+ .notes{flex-direction:column;gap:6px}
+}
+@media(max-width:690px){
+ main{padding:15px 0 24px;width:92%}header{align-items:center;gap:4px;padding-bottom:10px}header p{font-size:12px}.stamp{display:none}.kicker{font-size:9px;letter-spacing:.07em}header a{font-size:11px}
+ nav{justify-content:space-between;margin-bottom:14px;gap:3px}nav a{font-size:14px;gap:4px;padding:10px 0 7px}nav small{font-size:12px}
+ .titlebar{flex-direction:column;gap:10px;margin-bottom:14px}.control{width:100%}.control select{flex:1;min-width:0;max-width:none;font-size:16px}
+ .pair,.col,.slips{grid-template-columns:1fr;gap:13px}.col .pic{margin-bottom:4px}.notes{font-size:14px;margin:14px 0}.line{padding:4px 0}.line a{min-width:32px;padding:4px}.line b{margin-right:0}.slips .pic{width:94px}
+ .pair .cap{padding-bottom:4px;font-size:13px}.slips article>div{gap:25px}
+}
+@media(max-width:365px){nav small{display:none}header .kicker{display:none}header p{font-size:11px}h1{font-size:23px}.slips article{padding:12px 3px}.slips article>div{gap:14px}}
+@media print{nav,.control,.line,#reading{display:none}main{width:100%}.pair{grid-template-columns:1fr 1fr}a{color:inherit}.slips{grid-template-columns:1fr 1fr .65fr}.slips article:last-child{grid-column:auto}.slips .pic{width:73px}}
+</style>
+</head>
+<body>
+<main>
+<header>
+<div class="head"><span class="stamp" aria-hidden="true">図版<br>照合</span><div><div class="kicker">001　/　SHITOMI KANGETSU</div><h1>絵本倭詩経</h1></div></div>
+<p>画者不詳の二冊を読む<a href="https://www.metmuseum.org/art/collection/search/57851" target="_blank" rel="noopener">The Met　JIB160a, b ↗</a></p>
+</header>
+<nav aria-label="照合方法">
+<a id="first" href="#a_004"><small>01</small> 挿絵22図</a>
+<a id="second" href="#a_002"><small>02</small> 扉と序</a>
+<a id="third" href="#covers"><small>03</small> 題簽</a>
+<a id="fourth" href="#credit"><small>04</small> 刊記</a>
+</nav>
+<noscript>画像の比較にはJavaScriptを有効にしてください。<a href="concordance.md">全図の対照表を読む</a></noscript>
+<section id="compare" hidden>
+<div class="titlebar">
+<div aria-live="polite"><span class="folio" id="number"></span><h2 id="scene"></h2></div>
+<div class="control"><button id="back" aria-label="前の画像">←</button><select id="pick" aria-label="場面を選ぶ"></select><button id="next" aria-label="次の画像">→</button></div>
+</div>
+<div class="pair">
+<figure><a id="mLink" target="_blank" rel="noopener"><div class="cap"><b>メトロポリタン美術館</b><span id="mLabel"></span></div><span class="pic spread" id="mImg"></span></a></figure>
+<figure><a id="kLink" target="_blank" rel="noopener"><div class="cap"><b>神戸大学附属図書館</b><span id="kLabel"></span></div><span class="pic spread k" id="kImg"></span></a></figure>
+</div>
+<div class="notes"><p id="point"></p><a id="gLink" target="_blank" rel="noopener"></a></div>
+<div id="lines"></div>
+<p id="reading">左右の矢印キーでも移動できます。画像を選ぶと出典が開きます。図番号は照合用です。扉・序・菊は22図に含めていません。</p>
+</section>
+<section id="covers" hidden>
+<span class="folio">COVER LABELS　/　表紙の細部</span>
+<h2>同じ書名、三通りのくずし方</h2>
+<p class="explain">表紙に貼られた題簽から、書名の字形が似た組を並べた。Met第1冊の右下にある小さな「法橋関月遺稿」は、ほかの題簽には見当たらない。札の字形と本文の巻の順序は別々に確かめる必要がある。</p>
+<div class="slips" id="gallery"></div>
+<div class="notes"><p>「繪」の糸偏が輪を描く形は、三本でそれぞれ違う巻に現れる。本文の巻は、たとえば第2冊の最後にある「中ノ十二終」で確認できる。いつ誰が札を貼り、細字を入れたかは分からない。</p><a href="#b_013">中巻末を見る →</a></div>
+</section>
+<section id="credit" hidden>
+<span class="folio">COLOPHON　/　神戸大学本・下巻末</span>
+<h2>絵を描いた人と、版木を彫った人</h2>
+<div class="col">
+<a class="large" target="_blank" rel="noopener" href="https://kokusho.nijl.ac.jp/biblio/100273501/45?ln=ja"><span class="pic" id="inscription"></span>神戸大学附属図書館　45コマ目（下巻末）の右頁を拡大表示 ↗</a>
+<div>
+<h3>右端の「浪華画工」を読む</h3>
+<p>Met本の公開分は上・中巻。下巻のある神戸大本では、画工の欄とその隣の「同彫工　藤江文助」を区別できる。</p>
+<p><a href="https://ci.nii.ac.jp/ncid/BB21386337">神戸大本の書誌</a>はこの箇所を「浪華 画工 柳原源次郎」と読む。<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I000007278286">国立国会図書館の1771年本の書誌</a>にも「柳原源次郎 画」とあり、著者標目に<strong>蔀関月</strong>を挙げる。<a href="https://www.lit.omu.ac.jp/hircha/s/ogc/item/74936">大阪公立大学の人物目録</a>によると、柳原は関月の姓、源次郎は通称の一つ。</p>
+<h3>左側の年記と版元を比べる</h3>
+<p>神戸大本には1782年の求版と京都の書肆。<a href="https://kokusho.nijl.ac.jp/biblio/100275316/45?ln=ja">東京藝大本</a>と<a href="https://kokusho.nijl.ac.jp/biblio/100440273/43?ln=ja">東北大本</a>には1771年と大坂の版元が見える。Met本の刊年はまだ決められない。</p>
+<a href="#a_003">Met本にある二つの年を読む →</a>
+</div></div>
+</section>
+<footer>画像提供　<a href="https://www.metmuseum.org/art/collection/search/57851">The Metropolitan Museum of Art</a>（Public Domain）　／　<a href="https://doi.org/10.20730/100273501">神戸大学附属図書館・国文学研究資料館『繪本倭詩經』</a>（<a href="https://creativecommons.org/licenses/by/4.0/deed.ja">CC BY 4.0</a>、縮小・部分表示）。画像はオンラインで読み込みます。<br>
+<a href="../README.ja.md">調査概要</a>　·　<a href="concordance.md">三本の対照表</a>　·　<a href="../README.ja.md#reference">出典と利用条件</a>　　公開資料に基づく帰属案　／　2026年12月23日</footer>
+</main>
+<script>
+'use strict';
+const data=[
+{"id": "a_002", "num": 3, "plate": "扉", "side": "-", "title": "大和詩経の扉", "note": "書名の上の「繪本」と、右の細い欄の「盤桂禪師さとし歌」に注目。東京藝大本と東北大本の同じ位置には「六甲山陰樵夫集註」とある。"},
+{"id": "a_003", "num": 4, "plate": "序", "side": "-", "title": "余白の西暦と序の年記", "note": "Met本の左上には手書きの「1764」。枠内の末尾、馬山樵夫の署名の右に「明和庚寅」と読める。これは1770年にあたる。"},
+{"id": "a_004", "num": 5, "plate": "01", "side": "左", "title": "橋の上の二人", "note": "右の二人が身を乗り出す欄干をたどると、左の黒い擬宝珠と橋脚に続く。橋の下を横切る雲の輪郭も重なる。"},
+{"id": "a_005", "num": 6, "plate": "02", "side": "右", "title": "松の岸と水辺", "note": "左の松の幹の下に人が集まり、右下では二人が水辺にいる。川面には渦巻く線が走る。"},
+{"id": "a_006", "num": 7, "plate": "03", "side": "右", "title": "戸口の人々", "note": "左の縦格子の前には、手を上げた人物と荷を運ぶ人物がいる。右では二人が戸口に立つ。"},
+{"id": "a_007", "num": 8, "plate": "04", "side": "右", "title": "座敷から見る松", "note": "左の座敷の人物の上に細い縦線が並び、柱を挟んで右に松の枝がのぞく。"},
+{"id": "a_008", "num": 9, "plate": "05", "side": "左", "title": "引き出しの前", "note": "左に立つ二人と、右に身を寄せる人々。背後の引き出しには黒い半円形の引き手が縦に三つ並ぶ。"},
+{"id": "a_009", "num": 10, "plate": "06", "side": "左", "title": "柳の下の二人", "note": "右の二人の頭上に細い枝が垂れ、左では曲がった幹が土手の向こうから伸びる。"},
+{"id": "a_010", "num": 11, "plate": "07", "side": "右", "title": "幕と人だかり", "note": "斜めに走る黒い縁取りが群衆の上を横切る。左下には格子状の籠が見える。"},
+{"id": "a_011", "num": 12, "plate": "08", "side": "左", "title": "烏帽子の二人", "note": "右では烏帽子の二人が向き合い、左では長い髪の人物の前を簾が斜めに横切る。"},
+{"id": "a_012", "num": 13, "plate": "09", "side": "右", "title": "座敷の二人", "note": "左に背を向け合う二人と手前に落ちた紙。右では円筒形の器の奥に、鳥と草木を描いた建具が見える。"},
+{"id": "a_013", "num": 14, "plate": "10", "side": "右", "title": "老人と幹の洞", "note": "左の大木の黒い洞のそばに老人が座る。右には流れの前に座る長い髪の人物がいる。"},
+{"id": "a_014", "num": 15, "plate": "11", "side": "右", "title": "かまどのある家", "note": "左のかまどの手前に桶があり、縁には足を桶に差し出す人物がいる。右には木と垣根を背にした人物が立つ。"},
+{"id": "b_002", "num": 19, "plate": "菊", "side": "-", "title": "中巻を開く菊の図", "note": "左の半丁だけに大輪の菊と細い草の葉を描く。続く11の見開き挿絵とは別に数えた。"},
+{"id": "b_003", "num": 20, "plate": "01", "side": "左", "title": "柳と二つの大甕", "note": "両頁の甕の口と、右端の柳から垂れる枝を比べる。Met本では水面と着物の一部に青が見える。"},
+{"id": "b_004", "num": 21, "plate": "02", "side": "左", "title": "雲に乗る人物", "note": "右の雲上の人物と、左の走る二人の頭上に松が伸びる。Met本では右頁の下端近くに青い部分がある。"},
+{"id": "b_005", "num": 22, "plate": "03", "side": "右", "title": "丑の刻参り", "note": "頭に三本の蝋燭を立てた女性が、槌を腰の高さに下げて松の前を歩く。右頁に風の曲線が続く。Met本では胸元にも青が見える。"},
+{"id": "b_006", "num": 23, "plate": "04", "side": "右", "title": "文机と寝具", "note": "右の低い文机に向かう人物と、左の格子の前に広がる模様入りの寝具を比べる。"},
+{"id": "b_007", "num": 24, "plate": "05", "side": "左", "title": "板の間の争い", "note": "右に両手を振り上げた人物、左に片手をついて倒れかけた人物がいる。床板の斜線が見開き全体を走る。"},
+{"id": "b_008", "num": 25, "plate": "06", "side": "右", "title": "竹の枝を手にした舞", "note": "右の人物が枝を掲げ、左の人物が三味線を構える。Met本では枝の葉と扇に青が見える。"},
+{"id": "b_009", "num": 26, "plate": "07", "side": "左", "title": "子を背負う人", "note": "左では子を背負った人物に細い斜線が重なる。右では三人が並び、背後の札に文字がある。"},
+{"id": "b_010", "num": 27, "plate": "08", "side": "左", "title": "鳥と手桶", "note": "左に翼を広げた鳥と手桶、右に髪に手を添える人物が見える。右下には開いた本がある。"},
+{"id": "b_011", "num": 28, "plate": "09", "side": "左", "title": "店先の大桶", "note": "右では店先の大桶が斜めに傾き、隣に子どもがいる。左の二人のうち一人は長い柄の道具を担ぐ。"},
+{"id": "b_012", "num": 29, "plate": "10", "side": "右", "title": "格子の内と外", "note": "左の格子越しに人々が見え、右の戸口には二人が身をかがめる。屋根の線が中央でつながる。"},
+{"id": "b_013", "num": 30, "plate": "11", "side": "右", "title": "庭を隔てた二人", "note": "右の窓のそばに頬杖をつく人物、左に植え込みと垣根がある。見開きの中央下には中巻の終わりを示す丁付が見える。"}
+];
+const $=id=>document.getElementById(id);
+const met=(id,size='original')=>'https://images.metmuseum.org/CRDImages/as/'+size+'/LC-JIB_160_a_b_'+id+'.jpg';
+const jp=(num,univ='k')=>'https://kokusho.nijl.ac.jp/biblio/'+(univ==='k'?'100273501':'100275316')+'/'+num+'?ln=ja';
+const kImg=(n,w=960)=>'https://kokusho.nijl.ac.jp/api/iiif/100273501/v4/KOBE/KOBE-00539/KOBE-00539-'+String(n-1).padStart(5,'0')+'.tif/full/'+w+',/0/default.jpg';
+function put(box,url,text,retry){
+ const img=new Image();img.alt=text;img.referrerPolicy='no-referrer';
+ box.classList.remove('bad','ready');img.onload=()=>{if(box.firstChild===img)box.classList.add('ready')};
+ img.onerror=()=>{if(box.firstChild!==img)return;if(retry){const next=retry;retry=null;img.src=next;return}box.classList.add('bad');box.textContent='出典で見る ↗'};
+ box.replaceChildren(img);img.src=url;
+}
+const vol=d=>d.id[0]==='a'?'上巻':'中巻';
+const group=d=>d.num<5?'扉と序':vol(d);
+let index=2,prepared=false;
+for(const name of ['扉と序','上巻','中巻']){
+ const g=document.createElement('optgroup');g.label=name;$('pick').append(g);
+ const line=document.createElement('div');line.className='line';const b=document.createElement('b');b.textContent=name;line.append(b);$('lines').append(line);
+ for(const d of data.filter(v=>group(v)===name)){
+   const label=(d.side==='-'?'':vol(d)+' '+d.plate+'　')+d.title;
+   g.append(new Option(label,d.id));const link=document.createElement('a');link.href='#'+d.id;link.textContent=d.plate;link.title=label;link.setAttribute('aria-label',label);link.id='to'+d.id;line.append(link);
+ }
+}
+function gallery(){
+ const sets=[['「繪」の下が輪になる',32,'下巻',[['a_001','Met 第1冊',50,43],[18,'神戸大 中巻',46.6,44]]],['「詩」の言偏が短い',18,'中巻',[['b_001','Met 第2冊',47,42],[2,'神戸大 上巻',47.1,44]]],['「繪」の下が点に分かれる',2,'上巻',[[32,'神戸大 下巻',47.5,44.2]]]];
+ for(const [heading,g,volume,images] of sets){
+ const card=document.createElement('article');card.innerHTML='<h3>'+heading+'</h3><div></div><p><a target="_blank" rel="noopener" href="'+jp(g,'g')+'">東京藝大 '+volume+' と比較 ↗</a></p>';
+ for(const [id,name,x,y] of images){
+ const isJ=typeof id==='number',a=document.createElement('a');a.target='_blank';a.rel='noopener';a.href=isJ?jp(id):met(id);
+ const box=document.createElement('span');box.className='pic'+(isJ?' jp':'');box.style.setProperty('--x',-x+'%');box.style.setProperty('--y',-y+'%');a.append(box,name+' ↗');card.querySelector('div').append(a);
+ put(box,isJ?kImg(id,1450):met(id,'web-large'),name+'　題簽',isJ?kImg(id,960):met(id));
+ }
+ $('gallery').append(card);
+ }
+ prepared=true;
+}
+function draw(){
+ const id=location.hash.slice(1),special=['covers','credit'].includes(id);
+ for(const key of ['covers','credit','compare'])$(key).hidden=key!==(special?id:'compare');
+ index=data.findIndex(d=>d.id===id);if(index<0)index=2;
+ const active=special?(id==='covers'?'third':'fourth'):index<2?'second':'first';
+ for(const link of document.querySelectorAll('nav a')){if(link.id===active)link.setAttribute('aria-current','page');else link.removeAttribute('aria-current')}
+ if(id==='covers'){if(!prepared)gallery();return}
+ if(id==='credit'){if(!$('inscription').childNodes.length)put($('inscription'),kImg(45,2400),'神戸大学本の刊記　画工・彫工と求版の年記',kImg(45,1450));return}
+ const d=data[index];
+ $('number').textContent=vol(d)+(d.side==='-'?'　／　'+d.plate:'　／　第 '+d.plate+' 図　・　解説は'+d.side+'端');
+ $('scene').textContent=d.title;$('point').textContent=d.note;$('pick').value=d.id;
+ $('mLink').href=met(d.id);$('kLink').href=jp(d.num);
+ $('mLabel').textContent=d.id+'　原画像 ↗';$('kLabel').textContent=d.num+' コマ　1782年刊 ↗';
+ $('gLink').href=jp(d.num,'g');$('gLink').textContent='東京藝大本　'+d.num+' コマ（1771年刊）↗';
+ put($('mImg'),met(d.id,'web-large'),'Met本　'+d.title,met(d.id));
+ put($('kImg'),kImg(d.num),'神戸大学本　'+d.title,kImg(d.num,560));
+ $('back').disabled=index===0;$('next').disabled=index===data.length-1;
+ document.querySelectorAll('.line a[aria-current]').forEach(a=>a.removeAttribute('aria-current'));$('to'+d.id).setAttribute('aria-current','page');
+}
+function move(id){if(!id)return;history.replaceState(null,'','#'+id);draw()}
+$('pick').onchange=e=>move(e.target.value);
+$('back').onclick=()=>move(data[index-1]?.id);$('next').onclick=()=>move(data[index+1]?.id);
+document.querySelectorAll('nav a,.line a,.notes a[href^="#"],.col a[href^="#"]').forEach(a=>a.onclick=e=>{
+ if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;e.preventDefault();move(a.hash.slice(1));if(window.scrollY>120)window.scrollTo(0,0)
+});
+window.addEventListener('keydown',e=>{if($('compare').hidden||e.target.tagName==='SELECT'||e.altKey||e.ctrlKey||e.metaKey)return;if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();move(data[index+(e.key==='ArrowLeft'?-1:1)]?.id)}});
+window.addEventListener('hashchange',draw);draw();
+</script>
+</body>
+</html>

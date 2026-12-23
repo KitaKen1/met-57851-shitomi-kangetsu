@@ -1,0 +1,208 @@
+<!doctype html>
+<html lang="ja">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>『絵本倭詩経』と西川祐信の絵本 ｜ 挿絵と表紙ラベル</title>
+<style>
+:root{--ink:#1d332e;--paper:#f8f5ed;--rule:#d5ceba;--red:#8c3e24;--dim:#536258;--serif:"YuMincho","Yu Mincho","Hiragino Mincho ProN",serif}
+*{box-sizing:border-box}body{margin:0;border-top:5px solid var(--ink);background:var(--paper);color:var(--ink);font:15px/1.8 -apple-system,"Hiragino Sans",sans-serif}
+main{width:min(1150px,93%);margin:auto;padding:1rem 0 4rem}header,nav,.bar{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+header,.bar{justify-content:space-between}header{padding-bottom:12px;border-bottom:1px solid var(--ink)}
+header b{font:600 16px var(--serif);letter-spacing:.13em}a{color:var(--red);text-underline-offset:.23em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}a[aria-current=true]{color:var(--ink);font-weight:700;text-decoration:none}
+h1,h2{font-family:var(--serif);line-height:1.45}h1{font-size:clamp(24px,3.2vw,36px);margin:22px 0 6px}h2{font-size:21px;margin:24px 0 6px}
+p{margin:5px 0 14px;max-width:58em}small,footer,.minor{font-size:13px;color:var(--dim)}
+button,select{font:inherit;color:inherit;background:transparent;border:1px solid #aaa491;border-radius:3px;padding:5px 10px;cursor:pointer}
+button:hover,select:hover{background:#e8e3d7}button[aria-pressed=true]{background:var(--ink);color:white}
+:focus-visible{outline:3px solid #b47750;outline-offset:3px}.bar{border-top:1px solid var(--rule);margin-top:18px;padding:12px 0 7px}
+.pair{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:start}figure{margin:0;min-width:0}figcaption{padding:4px 0 8px}
+.frame,.crop{display:block;position:relative;overflow:hidden;background:#e7e2d5;outline:1px solid #0001;outline-offset:-1px}
+.frame{aspect-ratio:1.35}.frame img{width:100%;height:100%;object-fit:contain}.frame.th img{transform:translateY(-7%) scale(1.2)}
+.frame.flip{transform:scaleX(-1)}.crop img{position:absolute;height:auto}.failed:after{content:'画像を読み込めません。原資料を開く ↗';position:absolute;inset:0;display:grid;place-items:center;background:var(--paper);font-size:13px}
+.note{margin:17px 0 20px;padding-left:14px;border-left:3px solid var(--red)}.note strong{color:var(--red)}
+table{width:100%;border-collapse:collapse;font-size:14px;text-align:left}th,td{border-bottom:1px solid var(--rule);padding:7px 8px;vertical-align:top}
+th{font-weight:600;border-top:1px solid var(--ink)}tr.active{background:#e7e4d7}td:first-child{white-space:nowrap}
+summary{font-weight:bold;cursor:pointer}details,footer{border-top:1px solid var(--rule);padding-top:12px;margin-top:22px}
+.labels{display:grid;grid-template-columns:1fr 1fr;gap:15px 24px;margin:18px 0 22px}
+#records{max-width:940px;margin:auto}.scroll{overflow:auto}
+@media(max-width:720px){body{font-size:14px}.pair,.labels{grid-template-columns:1fr}nav{gap:10px}th,td{padding:6px 4px;font-size:13px}.bar{gap:5px}select,button{padding:5px 7px}header b{font-size:14px}#list td:nth-child(2),#list th:nth-child(2){display:none}}
+</style>
+<main>
+<header><b>絵本倭詩経　資料比較</b><nav><a id="artlink" href="#a7">祐信との比較</a><a id="lablink" href="#labels">表紙ラベルと画者欄</a><a href="index.html">完本との照合 ↗</a></nav></header>
+<section id="art">
+<h1>西川祐信の絵本に同じ構図はあるか</h1>
+<p>先に調べた中巻第3図を除く21図のうち、人物の姿勢、道具の位置、背景の線までそろう図は、今回の範囲では見つからなかった。各図につき、似た要素や違いを確かめられる一例を並べた。</p>
+<div class="bar"><nav><button id="prev" aria-label="前の図">←</button><select id="choose" aria-label="比較する場面"></select><button id="next" aria-label="次の図">→</button></nav>
+<nav><a href="#list">21図の一覧 ↓</a><button id="mirror" aria-pressed="false">祐信本を左右反転</button></nav></div>
+<div class="pair" id="pair"></div>
+<div class="note" aria-live="polite" id="note"></div>
+<small>図は原資料の向きで解説。画像を選ぶと原画像または該当コマが開く。国書データベースの画像は国文学研究資料館が提供。</small>
+<h2 id="list">21図の一覧</h2>
+<table><thead><tr><th>図</th><th>場面</th><th>祐信の絵本と画像番号</th><th>比べた点</th></tr></thead><tbody id="rows"></tbody></table>
+<p class="minor">別に確認した中巻第3図「丑の刻参り」は、<a href="https://images.metmuseum.org/CRDImages/as/original/LC-JIB_160_a_b_b_005.jpg">Met本</a>と<a href="https://kokusho.nijl.ac.jp/biblio/100440235/10?ln=ja">東北大学附属図書館所蔵『絵本清水の池』10コマ左</a>で教訓文が共通する。槌の高さや背景は異なる。<a href="https://doi.org/10.34542/ukiyoeart.1609">鈴木堅弘（2013）62–63頁</a>参照。</p>
+<details id="refs"><summary>比較に使った本と調査範囲</summary>
+<p>公開画像を縮小表示して場面を探し、候補を拡大した。上の21組は左右反転も試した。題材や人物を置く左右が似ているだけでは、同じ構図と判定しなかった。祐信の全作品を網羅した調査ではなく、下絵の参照や部分的な借用の可能性は残る。</p>
+<p>番号は原本の丁付ではなく、公開画像の先頭を1とした番号。Metは作品データの additionalImages の順で、代表画像は数えない。範囲には表紙や文字だけのコマ、別本に重複する挿絵を含む。書名の一部は通行の字体に改めた。</p>
+<table><thead><tr><th>資料</th><th>所蔵先</th><th>参照範囲</th></tr></thead><tbody id="books"></tbody></table>
+</details></section>
+<section id="records" hidden>
+<h1>表紙の書名と「Unidentified」</h1>
+<p>第1冊、第2冊の白いラベルには、書名のローマ字表記と英訳がある。どちらも最上段には「Unidentified」と打たれている。ラベルの作成者も作成年も分からない。</p>
+<div id="covers" class="labels"></div>
+<p>第1冊の英字には打ち直しの跡がある。第2冊と合わせると、書名は <i>Yehon Yamato Shi-kio</i> と読める。英訳の <i>Picture book of Jap. Poetry</i> は、<a href="https://www.metmuseum.org/art/collection/search/57851">現在の英題</a>とほぼ同じだ。第1冊の赤い題簽には「法橋関月遺稿」とある。この細字が白いラベルより先に書かれたかは不明。</p>
+<h2>同じ遺贈の和本で比べる</h2>
+<p>いずれも1941年のW. Gedney Beatty遺贈本。『絵本小倉山』では同じ位置に「Sukenobu」とある。『女中絵本風俗容』のラベルには「Unidentified」とあるが、現在は寺沢昌次の名が載る。</p>
+<div class="scroll"><table><thead><tr><th>所蔵番号</th><th>表紙ラベル</th><th>2017年2月</th><th>2023年6月</th><th>2026年12月</th></tr></thead>
+<tbody><tr><td><a href="https://www.metmuseum.org/art/collection/search/57842">JIB151</a></td><td>Sukenobu</td><td>西川祐信</td><td>西川祐信</td><td>西川祐信</td></tr>
+<tr><td><a href="https://www.metmuseum.org/art/collection/search/57845">JIB154</a></td><td>Unidentified</td><td>画者不詳</td><td>画者不詳</td><td>寺沢昌次</td></tr>
+<tr class="active"><td><a href="https://www.metmuseum.org/art/collection/search/57851">JIB160a, b</a></td><td>Unidentified</td><td>画者不詳</td><td>画者不詳</td><td>画者不詳</td></tr></tbody></table></div>
+<p class="minor">表の画者名は日本語に統一した。<a href="artist-history.csv">Met公式データ4時点の抜粋と出典（CSV）</a>では2017年2月、2022年9月、2023年6月、2026年12月の原文を確認できる。日付はデータ公開時点で、館内で判断した日を示すものではない。</p>
+<p class="note">「画者不詳」は少なくとも2017年まで遡る。<a href="https://ndlsearch.ndl.go.jp/books/R100000002-I032606166">2022年12月刊の影印・翻刻本</a>で祐信の名が出るより早い。Metが関月説と祐信説を比較したか、過去の記載を引き継いだかは、この記録だけでは決められない。</p>
+</section>
+<footer>画像はオンラインで読み込む。<a href="https://www.metmuseum.org/hubs/open-access">The Metropolitan Museum of Art</a>（Public Domain）・<a href="https://kokusho.nijl.ac.jp/page/list-thkk.html">東北大学附属図書館</a>・<a href="https://kokusho.nijl.ac.jp/page/list-matsunoyoichi.html">国文学研究資料館</a>。表紙のラベルと東北大本の挿絵は画面上で一部を拡大表示した。<br>確認日　2026年12月23日</footer>
+</main>
+<script>
+const books = {
+  "235": ["絵本清水の池","1–62","100440235"],
+  "224": ["絵本池の心","1–63","100440224"],
+  "275": ["絵本倭文庫","112–221 を中心に確認","100440275"],
+  "274": ["絵本和比事","1–243","100440274"],
+  "247": ["絵本筑波山","1–43","100440247"],
+  "258": ["絵本女貞木","1–42（21は未確認、別本も参照）","100440258"],
+  "220": ["絵本浅香山","1–14","100440220"],
+  "s608": ["絵本答話鑑","1–42","200013608"],
+  "s592": ["絵本姫小松","1–43","200013592"],
+  "s596": ["画本寝覚種","1–15","200013596"],
+  "s598": ["絵本千年山","1–15","200013598"],
+  "s851": ["絵本真葛か原","1–15","200013851"],
+  "s601": ["絵本若艸山","1–35","200013601"],
+  "s603": ["絵本みなの川","1–49","200013603"],
+  "m78727": ["絵本貝歌仙","1–50","78727"],
+  "m57843": ["絵本貝歌仙","1–15","57843"],
+  "m78726": ["絵本都草紙","1–38","78726"],
+  "m45356": ["絵本十寸鏡","1–45","45356"],
+  "m78722": ["絵本常盤草","1–61","78722"],
+  "m57842": ["絵本小倉山","1–17","57842"],
+  "m57844": ["絵本三津輪草","1–19","57844"],
+  "m57858": ["絵本女貞木","1–14","57858"],
+  "n2533257": ["絵本女貞木","12–24","2533257"],
+  "n2575243": ["絵本三津輪草","1–22","2575243"],
+  "n2575244": ["絵本三津輪草","1–19","2575244"],
+  "n2575245": ["絵本三津輪草","1–19","2575245"]
+};
+// 巻・図、場面、Metのファイル名、比較本の識別子、コマ、画像パス、着眼点、観察
+const scenes = [
+  ["上1","橋の上の二人","LC-JIB_160_a_b_a_004.jpg","275",132,"THKK/THKK-51113/THKK-51113-0132.tif","橋と擬宝珠","Metでは右に並んだ二人が欄干から身を乗り出す。祐信本では二人が橋の両側に分かれ、一人は空中にいる。反転しても橋脚と人物の位置が合わない。"],
+  ["上2","松の岸と水辺","LC-JIB_160_a_b_a_005.jpg","275",142,"THKK/THKK-51113/THKK-51113-0142.tif","岸の一団と水流","左に人々、右に激しい水流を置く。Metの岸を大きく覆う松が祐信本にはなく、水辺の人物の向きも異なる。"],
+  ["上3","戸口の人々","LC-JIB_160_a_b_a_006.jpg","275",120,"THKK/THKK-51113/THKK-51113-0120.tif","通りと格子戸","どちらにも戸口をのぞく人がいる。Metでは左に縦格子が広がり、祐信本では右の戸口から奥へ壁が続く。担ぎ手と戸口の人物の組み合わせも異なる。"],
+  ["上4","座敷から見る松","LC-JIB_160_a_b_a_007.jpg","s598",5,"NIIP/054-0188/054-0188-00005.tif","座敷と枝ぶり","左に座敷の人物、右に枝を張る木を配し、建具で内外を分ける。Metの人物は上体を起こし、祐信本の女性は横たわる。柱と縁の線も違う。"],
+  ["上5","引き出しの前","LC-JIB_160_a_b_a_008.jpg","m45356",25,"JIB34_025.jpg","箪笥と着物","祐信本を反転すると引き出しが右に来る。Metではその前に二人が身を寄せ、祐信本では一人が離れて座る。引き手の列数も違う。"],
+  ["上6","柳の下の二人","LC-JIB_160_a_b_a_009.jpg","m78722",9,"2013_832_a_b_a_09.jpg","柳と水辺","柳を左、人物を右に置く。Metでは幹が中央へ傾き、二人が並ぶ。祐信本では枝が左端から横に伸び、一人がかがむ。"],
+  ["上7","幕と人だかり","LC-JIB_160_a_b_a_010.jpg","275",126,"THKK/THKK-51113/THKK-51113-0126.tif","舞台と見物客","舞台の縁が右上がりに走り、その右下に客が集まる。Metでは肩に人を乗せる芸と玉の曲芸が見え、左下に籠がある。祐信本では綱渡りの下に楽器が並ぶ。"],
+  ["上8","烏帽子の二人","LC-JIB_160_a_b_a_011.jpg","258",32,"THKK/THKK-51095/THKK-51095-0032.tif","室内と烏帽子","左奥に座る人物と右の一団を見比べる。Metの二人は向き合い、左には琴がある。祐信本では中央にも人が立ち、視線の向きと人数が異なる。"],
+  ["上9","座敷の二人","LC-JIB_160_a_b_a_012.jpg","m45356",12,"JIB34_012.jpg","畳と円筒形の道具","円筒形の道具と斜めの畳縁が共通する。Metの二人は背中を寄せ、祐信本では間隔をあけて向かい合う。道具の位置も違う。"],
+  ["上10","老人と幹の洞","LC-JIB_160_a_b_a_013.jpg","247",23,"THKK/THKK-51081/THKK-51081-0023.tif","松と流れ","祐信本の左半分にも、水辺の松と二人が描かれる。Metでは幹の洞のそばに老人が座り、見開きの反対側の人物と向き合う。"],
+  ["上11","かまどのある家","LC-JIB_160_a_b_a_014.jpg","224",53,"THKK/THKK-51047/THKK-51047-0053.tif","縁側の桶","祐信本の右半分にも桶と二人が見える。Metでは一人が桶へ足を出す。祐信本では顔を桶に近づけており、二人の手足の位置が異なる。"],
+  ["中1","柳と二つの大甕","LC-JIB_160_a_b_b_003.jpg","275",148,"THKK/THKK-51113/THKK-51113-0148.tif","甕を囲む人々","祐信本の左半分では一つの甕を人々が囲む。Metには甕が二つあり、見開きの左右に分かれる。背後の柳も違う。"],
+  ["中2","雲に乗る人物","LC-JIB_160_a_b_b_004.jpg","275",174,"THKK/THKK-51113/THKK-51113-0174.tif","渦巻く線と人物","祐信本左の水面に渦を巻く線が見える。Metで雲の上に立つ人物や、松の下を走る二人に対応する配置は見つからない。"],
+  ["中4","文机と寝具","LC-JIB_160_a_b_b_006.jpg","m78722",24,"2013_832_a_b_b_03.jpg","かがむ人と低い台","座敷で一人が低い台に向かい、背後に建具がある。Met左の寝具と右の文机の組み合わせは、祐信本には見られない。"],
+  ["中5","板の間の争い","LC-JIB_160_a_b_b_007.jpg","275",141,"THKK/THKK-51113/THKK-51113-0141.tif","斬り合いと倒れる人","祐信本を反転すると倒れる人物は左に来る。Metは板張りの室内、祐信本は階段の下で、武器の向きや手のつき方も違う。"],
+  ["中6","竹の枝を手にした舞","LC-JIB_160_a_b_b_008.jpg","m45356",36,"JIB34_036.jpg","座る一団と立つ女性","右に立つ女性、左に座る一団という配置は近い。Metでは竹の枝を掲げ、左手前に三味線がある。祐信本では女性が反対を向き、左に鏡台がある。"],
+  ["中7","子を背負う人","LC-JIB_160_a_b_b_009.jpg","s592",21,"NIIP/054-0182/054-0182-00021.tif","雨中の往来","雨を細い斜線で表し、左右に人を配する。Metでは左に子を背負う人、右に札の下を歩く三人がいる。祐信本では左の鳥居と右の傘が目立つ。"],
+  ["中8","鳥と手桶","LC-JIB_160_a_b_b_010.jpg","m57842",13,"JIB151_013.jpg","鏡の前の身支度","右の座る女性と手前の鏡が近い。Metでは背後の人が髪に触れ、祐信本では本人が両腕を上げる。左の鳥と手桶に当たる位置には鉢植えがある。"],
+  ["中9","店先の大桶","LC-JIB_160_a_b_b_011.jpg","275",193,"THKK/THKK-51113/THKK-51113-0193.tif","荷物と店先","左に往来、右に店と桶を置く。Met右下には大きく傾く桶がある。祐信本では桶が店の奥にあり、手前には箱を運ぶ人がいる。"],
+  ["中10","格子の内と外","LC-JIB_160_a_b_b_012.jpg","s603",29,"NIIP/054-0193/054-0193-00029.tif","軒と格子","左側の建物の軒が中央へ向かって上がり、右に戸外の人物が集まる。Metでは柱の右で二人がかがむ。祐信本では人物が立ち、背後に門がある。"],
+  ["中11","庭を隔てた二人","LC-JIB_160_a_b_b_013.jpg","m57842",14,"JIB151_014.jpg","室内から庭へ","祐信本を反転すると室内が右、庭が左になる。Metの頬杖をつく人物、庭で身をかがめる人、太い松の幹はそろわない。"]
+];
+
+const $ = id => document.getElementById(id);
+const met = id => 'https://www.metmuseum.org/art/collection/search/'+id;
+const img = (name,size='original') => 'https://images.metmuseum.org/CRDImages/as/'+size+'/'+name;
+const ni = 'https://kokusho.nijl.ac.jp/';
+const link = (url,t) => '<a href="'+url+'" target="_blank" rel="noopener">'+t+'</a>';
+const code = row => '#'+row[0].replace('上','a').replace('中','b');
+function info(b,p=1){
+  const [name,range,id]=books[b];
+  const kind=b[0], isMet=kind==='m',ndl=kind==='n', th=/^\d/.test(b);
+  const org=isMet?'Met':ndl?'国立国会図書館':th?'東北大学附属図書館':'国文学研究資料館';
+  const url=isMet?met(id):ndl?'https://dl.ndl.go.jp/pid/'+id+'/1/'+p:ni+'biblio/'+id+'/'+p+'?ln=ja';
+  return {name,range,id,isMet,th,org,url};
+}
+const covers=[
+ ['JIB160a　第1冊','LC-JIB_160_a_b_a_001.jpg',2915,1480,58,1290,248,'Unidentified と書名のローマ字・英訳'],
+ ['JIB160b　第2冊','LC-JIB_160_a_b_b_001.jpg',2500,1200,75,1100,220,'第2冊にも同じ書名と Unidentified'],
+ ['JIB151　絵本小倉山','JIB151_001.jpg',950,412,107,408,89,'Sukenobu'],
+ ['JIB154　女中絵本風俗容','JIB154_001.jpg',950,403,91,393,90,'Unidentified']];
+function showCovers(){
+ if($('covers').children.length)return;
+ $('covers').innerHTML=covers.map(([name,file,w,x,y,cw,ch,alt])=>
+  '<figure><figcaption>'+name+'　'+link(img(file),'表紙全体 ↗')+'</figcaption><a target="_blank" rel="noopener" class="crop" href="'+img(file)+'" style="aspect-ratio:'+cw+'/'+ch+'"><img src="'+img(file)+'" alt="'+alt+'" style="width:'+100*w/cw+'%;left:'+-100*x/cw+'%;top:'+-100*y/ch+'%"></a></figure>'
+ ).join('');
+}
+function plate(label,ref,alt,src,href,cls){
+ return '<figure><figcaption>'+label+'　'+ref+'</figcaption><a target="_blank" rel="noopener" class="frame '+cls+'" href="'+href+'"><img src="'+src+'" alt="'+alt+'"></a></figure>';
+}
+function showScene(i){
+ const [num,title,file,b,p,path,focus,detail]=scenes[i];
+ const {name,id,isMet,th,org,url}=info(b,p);
+ const src=isMet?img(path,'web-large'):ni+'api/iiif/'+id+'/v4/'+path+'/full/1050,/0/default.jpg';
+ $('choose').selectedIndex=i;
+ $('pair').innerHTML=plate('<b>Met本　'+num+'　'+title+'</b>',link(met(57851),'所蔵情報 ↗'),title,img(file,'web-large'),img(file),'')+
+   plate('<b>『'+name+'』'+p+'</b>',link(url,org+' ↗'),name+'　'+focus,src,isMet?img(path):url,th?'th':'');
+ $('note').innerHTML='<strong>'+focus+'</strong>　'+detail;
+ Array.from($('rows').rows).forEach((row,j)=>row.classList.toggle('active',i===j));
+ mirror(false);
+}
+function mirror(state){
+ $('pair').querySelector('figure:last-child .frame').classList.toggle('flip',state);
+ $('mirror').setAttribute('aria-pressed',String(state));
+ $('mirror').textContent=state?'反転中 · 元に戻す':'祐信本を左右反転';
+}
+function route(){
+ const labels=location.hash==='#labels';
+ $('art').hidden=labels;
+ $('records').hidden=!labels;
+ $('artlink').setAttribute('aria-current',String(!labels));
+ $('lablink').setAttribute('aria-current',String(labels));
+ if(labels)showCovers();
+ else if(location.hash==='#list'||location.hash==='#refs'){
+   if(!$('pair').children.length)showScene(6);
+   if(location.hash==='#refs')$('refs').open=true;
+   $(location.hash.slice(1)).scrollIntoView();
+   return;
+ }else{
+   const i=scenes.findIndex(row=>code(row)===location.hash);
+   showScene(i<0?6:i);
+ }
+ window.scrollTo(0,0);
+}
+document.addEventListener('error',event=>{
+ const el=event.target;
+ if(el.tagName!=='IMG')return;
+ if(el.src.includes('/web-large/'))el.src=el.src.replace('/web-large/','/original/');
+ else el.parentElement?.classList.add('failed');
+},true);
+$('rows').innerHTML=scenes.map((row,i)=>{
+ const [num,title,file,b,p,path,focus]=row;
+ const {name,url}=info(b,p);
+ $('choose').add(new Option(num+'　'+title,i));
+ return '<tr><td><a href="'+code(row)+'">'+num+'</a></td><td>'+title+'</td><td>'+link(url,'『'+name+'』'+p)+'</td><td><a href="'+code(row)+'">'+focus+'</a></td></tr>';
+}).join('');
+$('books').innerHTML=Object.keys(books).map(b=>{
+ const {name,range,url,org}=info(b,parseInt(books[b][1],10));
+ return '<tr><td>'+link(url,name)+'</td><td>'+org+'</td><td>'+range+'</td></tr>';
+}).join('');
+function move(delta){
+ const i=($('choose').selectedIndex+delta+scenes.length)%scenes.length;
+ history.replaceState(null,'',code(scenes[i]));
+ showScene(i);
+}
+$('choose').onchange=()=>move(0);
+$('prev').onclick=()=>move(-1);
+$('next').onclick=()=>move(1);
+$('mirror').onclick=()=>mirror($('mirror').getAttribute('aria-pressed')!=='true');
+window.addEventListener('hashchange',route);
+route();
+</script>
+</html>

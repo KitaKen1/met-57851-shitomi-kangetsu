@@ -1,0 +1,4 @@
+.DS_Store
+# Keep editorial and correspondence drafts local.
+/medium/
+/met-feedback-draft.md
